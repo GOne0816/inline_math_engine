@@ -1,0 +1,9 @@
+.dart_tool/
+build/
+coverage/
+pubspec.lock
+.idea/
+.vscode/
+*.iml
+.flutter-plugins*
+**/doc/api/

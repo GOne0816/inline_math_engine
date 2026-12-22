@@ -1,0 +1,14 @@
+name: inline_math_field_example
+description: A Flutter text field using the local inline_math_engine package.
+publish_to: none
+environment:
+  sdk: ^3.4.0
+dependencies:
+  flutter:
+    sdk: flutter
+  inline_math_engine:
+    path: ../..
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  lints: ^4.0.0

@@ -1,0 +1,17 @@
+name: inline_math_engine
+description: Detect and complete arithmetic in everyday text with exact decimal arithmetic, custom triggers, and Indian or Western digit grouping.
+version: 0.1.0
+repository: https://github.com/GOne0816/inline_math_engine
+issue_tracker: https://github.com/GOne0816/inline_math_engine/issues
+topics:
+  - calculator
+  - text-editing
+  - arithmetic
+  - parser
+
+environment:
+  sdk: ^3.4.0
+
+dev_dependencies:
+  lints: ^4.0.0
+  test: ^1.25.5
