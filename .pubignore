@@ -10,3 +10,4 @@ pubspec.lock
 .github/
 example/flutter/
 CONTRIBUTING.md
+playground/
