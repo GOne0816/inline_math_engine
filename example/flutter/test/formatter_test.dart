@@ -1,20 +1,27 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:inline_math_field_example/main.dart';
 
 void main() {
-  TextEditingValue insert(String before, String after, String key,
-      {bool composing = false}) {
+  TextEditingValue insert(
+    String before,
+    String after,
+    String key, {
+    bool composing = false,
+  }) {
     final at = before.length;
     return const MathFormatter().formatEditUpdate(
       TextEditingValue(
-          text: before + after, selection: TextSelection.collapsed(offset: at)),
+        text: before + after,
+        selection: TextSelection.collapsed(offset: at),
+      ),
       TextEditingValue(
-          text: before + key + after,
-          selection: TextSelection.collapsed(offset: at + key.length),
-          composing: composing
-              ? TextRange(start: at, end: at + key.length)
-              : TextRange.empty),
+        text: before + key + after,
+        selection: TextSelection.collapsed(offset: at + key.length),
+        composing: composing
+            ? TextRange(start: at, end: at + key.length)
+            : TextRange.empty,
+      ),
     );
   }
 

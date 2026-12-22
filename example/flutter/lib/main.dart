@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:inline_math_engine/inline_math_engine.dart';
 
@@ -9,19 +9,17 @@ class ExamplePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: const Text('Inline math')),
-        body: Padding(
-          padding: const EdgeInsets.all(20),
-          child: TextField(
-            inputFormatters: [const MathFormatter()],
-            keyboardType: TextInputType.multiline,
-            maxLines: null,
-            decoration: const InputDecoration(
-              hintText: 'Try Lunch 250+100=',
-            ),
-          ),
-        ),
-      );
+    appBar: AppBar(title: const Text('Inline math')),
+    body: Padding(
+      padding: const EdgeInsets.all(20),
+      child: TextField(
+        inputFormatters: [const MathFormatter()],
+        keyboardType: TextInputType.multiline,
+        maxLines: null,
+        decoration: const InputDecoration(hintText: 'Try Lunch 250+100='),
+      ),
+    ),
+  );
 }
 
 /// Only complete a freshly typed trigger. Leave selections, paste, undo,
@@ -49,8 +47,8 @@ class MathFormatter extends TextInputFormatter {
     }
     final start = text.lastIndexOf('\n', at - 1) + 1;
     final line = text.substring(start, at);
-    final tail =
-        RegExp(r'[ \t]*(?:\?[ \t]*)?(?=[\r\n)]|$)').matchAsPrefix(text, at);
+    final tail = RegExp(r'[ \t]*(?:\?[ \t]*)?(?=[\r\n)]|$)')
+        .matchAsPrefix(text, at);
     if (tail == null && text[at - 1] == '=') return newValue;
     final completed = InlineMath.complete(line);
     if (completed == line) return newValue;
