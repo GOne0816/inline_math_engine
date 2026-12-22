@@ -1,0 +1,47 @@
+name: Bug report
+description: Report a wrong result, a missed calculation, or an editor problem.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: Use made-up examples. Remove real notes, account details, and secrets.
+  - type: input
+    id: version
+    attributes:
+      label: Package and SDK versions
+      placeholder: "inline_math_engine 0.1.0, Dart 3.13.7"
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where did this happen?
+      options:
+        - Inline completion or detection
+        - Evaluation or aggregation
+        - Flutter text field
+        - Web playground
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Minimal example or steps
+      description: Include the exact input, trigger, and any custom options. For editor issues, mention the platform and caret position.
+      placeholder: "InlineMath.complete('Lunch 250+150=')"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: Include the result or a short, sanitized error message.
+    validations:
+      required: true

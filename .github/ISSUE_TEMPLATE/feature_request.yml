@@ -1,0 +1,23 @@
+name: Feature request
+description: Suggest a new calculation, option, or editor behavior.
+title: "[Feature] "
+body:
+  - type: textarea
+    id: use_case
+    attributes:
+      label: What are you trying to do?
+      description: Describe the workflow and what is difficult today.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Example input and desired result
+      description: Use fictional data. Include a case that should stay unchanged if relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: compatibility
+    attributes:
+      label: Alternatives and compatibility
+      description: Is there a workaround? Should this be an optional setting?

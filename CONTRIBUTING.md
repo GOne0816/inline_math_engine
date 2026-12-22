@@ -25,4 +25,10 @@ flutter analyze --no-pub
 flutter test --no-pub
 ```
 
-The GitHub workflow runs checks only. Before the first public release, verify repository access, the package name and version, the changelog and the files listed by the dry run.
+## Playground and reviews
+
+For questions or larger proposals, start a [discussion](https://github.com/GOne0816/inline_math_engine/discussions). For a reproducible issue or a concrete feature, use the [issue forms](https://github.com/GOne0816/inline_math_engine/issues/new/choose).
+
+Run [the playground locally](playground/README.md) when changing the demo. It uses the version pinned in its own pubspec. Changes to the root library do not automatically appear in the demo.
+
+Open a focused pull request against main. Include before and after examples and list the checks you ran. The Checks workflow runs Dart and Flutter tests. The Playground workflow deploys site changes merged into main.

@@ -1,24 +1,26 @@
 # inline_math_engine
 
-Turn `Lunch 250+150+100=` into `Lunch 250+150+100 = 500` while keeping the label intact.
+[![pub.dev version](https://img.shields.io/pub/v/inline_math_engine?label=pub.dev&color=0175C2)](https://pub.dev/packages/inline_math_engine)
+[![Pub points](https://img.shields.io/pub/points/inline_math_engine?label=pub%20points&color=198754)](https://pub.dev/packages/inline_math_engine/score)
+[![Dart and Flutter checks](https://github.com/GOne0816/inline_math_engine/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/GOne0816/inline_math_engine/actions/workflows/checks.yml)
+[![Playground deployment](https://github.com/GOne0816/inline_math_engine/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/GOne0816/inline_math_engine/actions/workflows/pages.yml)
 
-A pure Dart library for note editors, checklists and expense fields. It evaluates a small arithmetic grammar with exact fractions. It has no runtime dependencies and never runs the input as code.
+Complete arithmetic as people type in a note, checklist, or expense field. `Lunch 250+150=` becomes `Lunch 250+150 = 400`. The label stays intact.
 
-**[Try the live playground](https://gone0816.github.io/inline_math_engine/)** · [Dart API](https://pub.dev/documentation/inline_math_engine/latest/)
+**[Try the playground](https://gone0816.github.io/inline_math_engine/)** · [API reference](https://pub.dev/documentation/inline_math_engine/latest/) · [Flutter example](https://github.com/GOne0816/inline_math_engine/tree/main/example/flutter) · [Discussions](https://github.com/GOne0816/inline_math_engine/discussions)
+
+[![Live playground completing a shopping list, applying a discount, splitting a bill and leaving a date unchanged](https://raw.githubusercontent.com/GOne0816/inline_math_engine/main/.github/media/playground.gif)](https://gone0816.github.io/inline_math_engine/)
 
 ## Install
 
-Add the package from [pub.dev](https://pub.dev/packages/inline_math_engine) to a Dart project.
+The core requires Dart 3.4 or later and has no runtime dependencies. It uses exact fractions and never executes input as code.
 
-```sh
-dart pub add inline_math_engine
-```
+| Project | Command |
+| --- | --- |
+| Dart | `dart pub add inline_math_engine` |
+| Flutter | `flutter pub add inline_math_engine` |
 
-In a Flutter project, use `flutter pub add inline_math_engine`.
-
-## Try it
-
-From a checkout of this repository, run `dart pub get` followed by `dart run example/example.dart`.
+## Quick start
 
 ```dart
 import 'package:inline_math_engine/inline_math_engine.dart';
@@ -73,9 +75,42 @@ Detection is heuristic. For example, two long digit groups joined by a hyphen ca
 - Set `precision` from 0 to 12 decimal places (default 12). Ties round away from zero and trailing fractional zeros are omitted.
 - Expressions are limited to 512 UTF-16 code units, 32 levels of nesting and 256 operator or punctuation tokens. Intermediate fractions are bounded and results allow up to 128 whole digits.
 
-## Flutter
+## Flutter integration
 
-See the [Flutter TextField example](https://github.com/GOne0816/inline_math_engine/tree/main/example/flutter) for a `TextInputFormatter` that preserves the cursor and skips active IME composition. The example is separate so Dart applications can use the core without Flutter.
+For a plain `TextField`, copy the [example formatter](https://github.com/GOne0816/inline_math_engine/blob/main/example/flutter/lib/main.dart) into your app and attach it with `inputFormatters: [const MathFormatter()]`. The formatter lives in the example. The core package has no Flutter imports.
+
+For a rich text editor, call `calculate` on the current line up to the caret, before inserting the equals sign. Insert only the returned answer so the existing text keeps its formatting.
+
+```dart
+import 'package:inline_math_engine/inline_math_engine.dart';
+
+String onEquals(String beforeCaret) {
+  final match = InlineMath.calculate(beforeCaret);
+  if (match == null) return '=';
+  final space = beforeCaret.endsWith(' ') ? '' : ' ';
+  return '${space}= ${match.value}';
+}
+
+void main() {
+  print(onEquals('Lunch 250+150')); // " = 400"
+  print(onEquals('Ticket 123-456')); // "="
+}
+```
+
+Wait for keyboard composition to finish. Check that the caret is at the end of the expression and apply the edit as one undoable change. The [Scribefold integration](https://github.com/GOne0816/scribefold/blob/main/lib/features/notes/domain/calculation.dart) shows how to handle explicit braces as well.
+
+## Troubleshooting
+
+| Symptom | What to check |
+| --- | --- |
+| `complete` returns the original line | Include the final trigger. Use `calculate` for a preview before the trigger. |
+| `calculate` returns null | Check the label boundary, comma grouping, and date or ID patterns. Try `evaluate` on the expression alone to see a parsing error. |
+| A currency symbol is missing | Set `showCurrency: true` in `complete`. For `calculate`, read the separate `currency` field. |
+| A total differs from a sum of displayed values | `aggregate` rounds once at the end. Pass the original expressions to retain precision. |
+
+## Questions and contributions
+
+Ask a [usage question](https://github.com/GOne0816/inline_math_engine/discussions), [report a bug](https://github.com/GOne0816/inline_math_engine/issues/new?template=bug_report.yml), or [suggest a feature](https://github.com/GOne0816/inline_math_engine/issues/new?template=feature_request.yml). Use fictional inputs in public examples. See the [contribution guide](https://github.com/GOne0816/inline_math_engine/blob/main/CONTRIBUTING.md) for local checks.
 
 ## Origin and license
 
