@@ -4,17 +4,19 @@ Turn `Lunch 250+150+100=` into `Lunch 250+150+100 = 500` while keeping the label
 
 A pure Dart library for note editors, checklists and expense fields. It evaluates a small arithmetic grammar with exact fractions. It has no runtime dependencies and never runs the input as code.
 
-## Try it
+## Install
 
-From a checkout, run `dart pub get` and `dart run example/example.dart`. To try it in another project before the first pub.dev release, use a local path dependency.
+Add the package from [pub.dev](https://pub.dev/packages/inline_math_engine) to a Dart project.
 
-```yaml
-dependencies:
-  inline_math_engine:
-    path: ../inline_math_engine
+```sh
+dart pub add inline_math_engine
 ```
 
-Once published, install with `dart pub add inline_math_engine` or `flutter pub add inline_math_engine`.
+In a Flutter project, use `flutter pub add inline_math_engine`.
+
+## Try it
+
+From a checkout of this repository, run `dart pub get` followed by `dart run example/example.dart`.
 
 ```dart
 import 'package:inline_math_engine/inline_math_engine.dart';
